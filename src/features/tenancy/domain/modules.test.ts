@@ -5,6 +5,7 @@ import {
   hasModuleDependencies,
   isModuleEnabledForRole,
   MODULE_DEFINITIONS,
+  MODULE_KEYS,
 } from './modules'
 
 describe('module catalog', () => {
@@ -30,6 +31,8 @@ describe('module catalog', () => {
   })
 
   it('defines every catalog key exactly once', () => {
-    expect(Object.keys(MODULE_DEFINITIONS)).toHaveLength(10)
+    expect(Object.keys(MODULE_DEFINITIONS).sort()).toEqual([...MODULE_KEYS].sort())
+    expect(new Set(MODULE_KEYS).size).toBe(MODULE_KEYS.length)
+    for (const key of MODULE_KEYS) expect(MODULE_DEFINITIONS[key].key).toBe(key)
   })
 })
