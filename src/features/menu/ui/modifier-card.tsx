@@ -102,9 +102,9 @@ export function ModifierCard({
               isRequired
               items={menu.items}
               label="Plato"
-              onSelectionChange={(key) => setMenuItemId(key ? String(key) : '')}
+              onChange={(key) => setMenuItemId(key ? String(key) : '')}
               placeholder="Buscar plato…"
-              selectedKey={menuItemId || null}
+              value={menuItemId || null}
             />
           </Field>
           <Field>
@@ -171,9 +171,9 @@ export function ModifierCard({
                   getItemLabel={(ingredient) => ingredient.name}
                   items={ingredients}
                   label="Sustituye ingrediente (opcional)"
-                  onSelectionChange={(key) => setReplacesIngredientId(key ? String(key) : '')}
+                  onChange={(key) => setReplacesIngredientId(key ? String(key) : '')}
                   placeholder="Buscar ingrediente…"
-                  selectedKey={replacesIngredientId || null}
+                  value={replacesIngredientId || null}
                 />
               </Field>
               <Field>
@@ -184,9 +184,9 @@ export function ModifierCard({
                   getItemLabel={(ingredient) => ingredient.name}
                   items={ingredients}
                   label="Ingrediente que consume (opcional)"
-                  onSelectionChange={(key) => setIngredientId(key ? String(key) : '')}
+                  onChange={(key) => setIngredientId(key ? String(key) : '')}
                   placeholder="Buscar ingrediente…"
-                  selectedKey={ingredientId || null}
+                  value={ingredientId || null}
                 />
               </Field>
             </>

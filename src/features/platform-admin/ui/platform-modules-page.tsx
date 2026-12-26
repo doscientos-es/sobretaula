@@ -149,9 +149,9 @@ export function PlatformModulesPage({
             getItemKey={(tenant) => tenant.id}
             getItemLabel={(tenant) => `${tenant.name} · ${tenant.slug}`}
             items={tenants}
-            onSelectionChange={(key) => setSelectedTenant(key ? String(key) : '')}
+            onChange={(key) => setSelectedTenant(key ? String(key) : '')}
             placeholder="Buscar tenant…"
-            selectedKey={selectedTenant || null}
+            value={selectedTenant || null}
           />
           <div className="grid gap-2 sm:grid-cols-2">
             {modules

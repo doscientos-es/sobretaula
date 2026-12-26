@@ -212,9 +212,9 @@ export function PurchaseDocumentReviewsPage({
                         getItemKey={(supplier) => supplier.id}
                         getItemLabel={(supplier) => supplier.name}
                         items={suppliers}
-                        onSelectionChange={(key) => setSupplierId(key ? String(key) : '')}
+                        onChange={(key) => setSupplierId(key ? String(key) : '')}
                         placeholder="Buscar proveedor…"
-                        selectedKey={supplierId || null}
+                        value={supplierId || null}
                       />
                       <input
                         aria-label="Referencia"
@@ -246,14 +246,14 @@ export function PurchaseDocumentReviewsPage({
                           getItemKey={(ingredient) => ingredient.id}
                           getItemLabel={(ingredient) => ingredient.name}
                           items={ingredients}
-                          onSelectionChange={(key) =>
+                          onChange={(key) =>
                             setMappings((current) => ({
                               ...current,
                               [`${row.id}:${lineIndex}`]: key ? String(key) : '',
                             }))
                           }
                           placeholder="Buscar ingrediente…"
-                          selectedKey={mappings[`${row.id}:${lineIndex}`] || null}
+                          value={mappings[`${row.id}:${lineIndex}`] || null}
                         />
                       </label>
                     ))}

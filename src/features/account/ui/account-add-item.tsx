@@ -161,12 +161,12 @@ export function AccountAddItem({
               }
               items={sections.flatMap((section) => section.items)}
               label="Plato"
-              onSelectionChange={(key) => {
+              onChange={(key) => {
                 setMenuItemId(key ? String(key) : '')
                 setModifierOptionIds([])
               }}
               placeholder="Buscar plato…"
-              selectedKey={menuItemId || null}
+              value={menuItemId || null}
             />
           </Field>
           {selectedItem?.modifierGroups?.map((group) => (

@@ -599,9 +599,9 @@ export function ProductPage({
                     getItemLabel={(item) => item.name}
                     items={menuItems}
                     label="Producto"
-                    onSelectionChange={(key) => setMenuItemId(key ? String(key) : '')}
+                    onChange={(key) => setMenuItemId(key ? String(key) : '')}
                     placeholder="Buscar producto…"
-                    selectedKey={menuItemId || null}
+                    value={menuItemId || null}
                   />
                 </Field>
                 <form
@@ -631,7 +631,7 @@ export function ProductPage({
                         ['approved', 'sent'].includes(order.status),
                       )}
                       label="Pedido relacionado (opcional)"
-                      onSelectionChange={(key) => {
+                      onChange={(key) => {
                         const id = key ? String(key) : ''
                         setPurchaseOrderId(id)
                         const order = purchaseOrders.items.find((candidate) => candidate.id === id)
@@ -645,7 +645,7 @@ export function ProductPage({
                         }
                       }}
                       placeholder="Buscar pedido…"
-                      selectedKey={purchaseOrderId || null}
+                      value={purchaseOrderId || null}
                     />
                   </Field>
                   <Field>
@@ -656,9 +656,9 @@ export function ProductPage({
                       getItemLabel={(item) => item.name}
                       items={ingredientItems}
                       label="Ingrediente"
-                      onSelectionChange={(key) => setRecipeIngredientId(key ? String(key) : '')}
+                      onChange={(key) => setRecipeIngredientId(key ? String(key) : '')}
                       placeholder="Buscar ingrediente…"
-                      selectedKey={recipeIngredientId || null}
+                      value={recipeIngredientId || null}
                     />
                   </Field>
                   <Field>
@@ -747,9 +747,9 @@ export function ProductPage({
                       isRequired
                       items={ingredientItems}
                       label="Ingrediente"
-                      onSelectionChange={(key) => setIngredientId(key ? String(key) : '')}
+                      onChange={(key) => setIngredientId(key ? String(key) : '')}
                       placeholder="Buscar ingrediente…"
-                      selectedKey={ingredientId || null}
+                      value={ingredientId || null}
                     />
                   </Field>
                   {movementKind === 'waste' ? (
@@ -860,9 +860,9 @@ export function ProductPage({
                         getItemLabel={(supplier) => supplier.name}
                         items={suppliers.items}
                         label="Proveedor"
-                        onSelectionChange={(key) => setSupplierId(key ? String(key) : '')}
+                        onChange={(key) => setSupplierId(key ? String(key) : '')}
                         placeholder="Nuevo proveedor o buscar uno existente…"
-                        selectedKey={supplierId || null}
+                        value={supplierId || null}
                       />
                     </Field>
                     {!supplierId ? (
@@ -895,9 +895,9 @@ export function ProductPage({
                         getItemLabel={(ingredient) => ingredient.name}
                         items={ingredientItems}
                         label="Ingrediente"
-                        onSelectionChange={(key) => setDeliveryIngredientId(key ? String(key) : '')}
+                        onChange={(key) => setDeliveryIngredientId(key ? String(key) : '')}
                         placeholder="Buscar ingrediente…"
-                        selectedKey={deliveryIngredientId || null}
+                        value={deliveryIngredientId || null}
                       />
                     </Field>
                     <Field>
