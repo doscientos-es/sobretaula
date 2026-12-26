@@ -108,9 +108,9 @@ export function TimekeepingTerminalPage({
               isDisabled={feedback.pending}
               items={staff}
               label={t('timekeeping.terminal.employee')}
-              onSelectionChange={(key) => setEmployeeId(key ? String(key) : '')}
+              onChange={(key) => setEmployeeId(key ? String(key) : '')}
               placeholder="Buscar empleado…"
-              selectedKey={employeeId || null}
+              value={employeeId || null}
             />
           </Field>
           <Field>

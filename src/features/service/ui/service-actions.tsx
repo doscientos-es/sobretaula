@@ -367,12 +367,12 @@ export function ServiceActions({
                 getItemLabel={(session) => describeSession(session, board.tables)}
                 items={board.sessions}
                 label="Cuenta abierta"
-                onSelectionChange={(key, session) => {
+                onChange={(key, session) => {
                   setSessionId(key ? String(key) : '')
                   setInternalNote(session?.internalNote ?? '')
                 }}
                 placeholder="Buscar cuenta o mesa…"
-                selectedKey={sessionId || null}
+                value={sessionId || null}
               />
             </Field>
             {sessionId && (
@@ -554,9 +554,9 @@ export function ServiceActions({
                     getItemLabel={(session) => describeSession(session, board.tables)}
                     items={board.sessions.filter((session) => session.id !== sessionId)}
                     label="Unir con esta cuenta"
-                    onSelectionChange={(key) => setMergeSourceId(key ? String(key) : '')}
+                    onChange={(key) => setMergeSourceId(key ? String(key) : '')}
                     placeholder="Buscar cuenta o mesa…"
-                    selectedKey={mergeSourceId || null}
+                    value={mergeSourceId || null}
                   />
                 </Field>
                 <Button
